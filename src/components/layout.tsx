@@ -24,10 +24,30 @@ import { Avatar, Badge, Button, IconButton, Logo } from './ui';
 import { formatTime } from '@/utils/time';
 
 export function ScrollToTop() {
-  const location = useLocation();
+  const { pathname, hash } = useLocation();
+
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [location.pathname]);
+    if (!hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+
+    const id = decodeURIComponent(hash.slice(1));
+    let attempts = 0;
+    // Pages are lazy-loaded, so wait for the target section to mount.
+    const timer = window.setInterval(() => {
+      const target = document.getElementById(id);
+      if (target) {
+        window.clearInterval(timer);
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else if (++attempts >= 40) {
+        window.clearInterval(timer);
+      }
+    }, 50);
+
+    return () => window.clearInterval(timer);
+  }, [pathname, hash]);
+
   return null;
 }
 
@@ -80,13 +100,13 @@ export function PublicLayout() {
           <nav className="hidden items-center gap-1 lg:flex" aria-label="ناوبری اصلی">
             {publicNav.map((item) =>
               item.to.includes('#') ? (
-                <a
+                <Link
                   key={item.to}
-                  href={item.to}
+                  to={item.to}
                   className="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-stone-100 hover:text-ink"
                 >
                   {item.label}
-                </a>
+                </Link>
               ) : (
                 <NavLink
                   key={item.to}
@@ -148,14 +168,14 @@ export function PublicLayout() {
             <nav className="grid gap-1" aria-label="ناوبری موبایل">
               {publicNav.map((item) =>
                 item.to.includes('#') ? (
-                  <a
+                  <Link
                     key={item.to}
-                    href={item.to}
+                    to={item.to}
                     onClick={() => setMobileOpen(false)}
                     className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-stone-100"
                   >
                     {item.label}
-                  </a>
+                  </Link>
                 ) : (
                   <Link
                     key={item.to}
@@ -187,7 +207,7 @@ export function PublicLayout() {
         <Outlet />
       </main>
 
-      <footer id="contact" className="mt-16 border-t border-line bg-surface">
+      <footer id="contact" className="mt-16 scroll-mt-20 border-t border-line bg-surface">
         <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-4 lg:px-8">
           <div className="md:col-span-2">
             <Logo />

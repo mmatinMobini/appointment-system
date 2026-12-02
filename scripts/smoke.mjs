@@ -13,7 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
-const BASE = process.env.BASE_URL ?? 'http://localhost:4173';
+const BASE = process.env.BASE_URL ?? 'http://localhost:4173/appointment-system';
 const SHOTS = path.resolve('docs/screenshots');
 const CHROME =
   process.env.CHROME_PATH ??

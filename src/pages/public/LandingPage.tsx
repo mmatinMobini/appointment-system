@@ -322,7 +322,7 @@ export default function LandingPage() {
         </div>
       </section>
 
-      <section id="faq" className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6">
+      <section id="faq" className="mx-auto w-full max-w-4xl scroll-mt-20 px-4 py-16 sm:px-6">
         <div className="text-center">
           <p className="text-xs font-medium text-brand-700">پاسخ‌های سریع</p>
           <h2 className="mt-1 text-2xl font-bold text-ink sm:text-3xl">سوالات متداول</h2>

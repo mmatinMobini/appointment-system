@@ -5,9 +5,9 @@ import { fileURLToPath, URL } from 'node:url';
 
 const repositoryName = 'appointment-system';
 
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   // Project sites are served from https://<user>.github.io/<repo>/
-  base: command === 'build' ? `/${repositoryName}/` : '/',
+  base: command === 'build' || isPreview ? `/${repositoryName}/` : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {

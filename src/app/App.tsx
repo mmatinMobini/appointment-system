@@ -13,6 +13,9 @@ import {
 import { Button, ToastHost } from '@/components/ui';
 import { useAppStore } from '@/store/useAppStore';
 
+// Vite serves the app from "/" in dev and "/<repo>/" on GitHub Pages.
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 const LandingPage = lazy(() => import('@/pages/public/LandingPage'));
 const ServicesPage = lazy(() => import('@/pages/public/ServicesPage'));
 const SpecialistsPage = lazy(() => import('@/pages/public/SpecialistsPage'));
@@ -117,7 +120,7 @@ export default function App() {
   }
 
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
       <ScrollToTop />
       <Routes>
         <Route element={<PublicLayout />}>
