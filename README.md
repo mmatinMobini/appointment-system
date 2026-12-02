@@ -2,6 +2,12 @@
 
 **Nobat** (نوبت) is a full-featured, frontend-only appointment booking system built for Persian-speaking businesses. It runs entirely in the browser with **LocalStorage** as the data layer — no backend required.
 
+## 🌐 Live Demo
+
+**[https://mmatinmobini.github.io/appointment-system/](https://mmatinmobini.github.io/appointment-system/)**
+
+The site is deployed automatically from `master` via GitHub Actions to the `gh-pages` branch.
+
 ---
 
 ## 🎯 Overview
@@ -30,6 +36,13 @@
 - Staff working hours, breaks, days off
 - Business holidays & weekly schedule
 - Cancellation / reschedule policies
+- **Add to calendar** — download a standard `.ics` event or open a pre-filled Google Calendar event
+
+### 📆 Calendar Export
+- **Download `.ics`** — compatible with Google Calendar, Outlook, Apple Calendar, and other iCalendar apps
+- **Google Calendar** — one-click pre-filled event with service, time, staff, phone, and location
+- Available on the booking success page and the customer appointment detail page
+- Includes a 2-hour in-app reminder alarm and proper RFC 5545 text escaping / line folding
 
 ### 💾 Data & Persistence
 - Full database schema in LocalStorage (`users`, `customers`, `services`, `staff`, `appointments`, `settings`, `meta`)
@@ -46,7 +59,8 @@
 
 ### 🧪 Quality
 - TypeScript strict mode
-- Vitest + React Testing Library
+- Vitest + React Testing Library (54 unit tests)
+- Playwright smoke suite (34 checks: booking, calendar export, auth, roles, mobile)
 - ESLint (React hooks, refresh)
 - Path aliases (`@/` → `src/`)
 
@@ -90,6 +104,7 @@ src/
 │   ├── layout.tsx          # Public/Admin/Customer/Staff layouts, route guards
 │   ├── ui.tsx              # Reusable UI primitives (Button, Input, Modal, Table, …)
 │   ├── calendar.tsx        # Jalali calendar, slot grid
+│   ├── calendar-actions.tsx # ICS download + Google Calendar button
 │   ├── appointment.tsx     # Appointment card, status badge, timeline
 │   └── admin.tsx           # Admin-specific components (stats, forms)
 ├── pages/
@@ -113,6 +128,7 @@ src/
 │   └── index.ts            # All TypeScript interfaces (User, Appointment, Service, …)
 ├── utils/
 │   ├── time.ts             # Jalali ↔ Gregorian, slot generation, formatting
+│   ├── calendar.ts         # iCalendar (.ics) + Google Calendar URL builders
 │   ├── jalali.ts           # Jalali calendar math
 │   ├── normalize.ts        # Persian/Arabic digit & text normalization
 │   ├── money.ts            # IRT formatting
