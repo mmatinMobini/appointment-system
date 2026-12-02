@@ -229,6 +229,15 @@ Since this is a **static SPA**, deploy the `dist/` folder to any static host:
 - Ensure `index.html` fallback for SPA routing (configure redirects/rewrites).
 - HTTPS required for production (LocalStorage is origin-bound).
 
+### GitHub Pages (configured)
+
+Pushes to `master` deploy automatically via `.github/workflows/deploy.yml`:
+
+**https://mmatinmobini.github.io/appointment-system/**
+
+The build uses `base: /appointment-system/`, and `scripts/spa-fallback.mjs` copies
+`index.html` to `404.html` after each build so client-side routes survive a refresh.
+
 ### Example: Netlify
 ```toml
 # netlify.toml
