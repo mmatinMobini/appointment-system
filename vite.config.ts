@@ -3,7 +3,11 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import { fileURLToPath, URL } from 'node:url';
 
-export default defineConfig({
+const repositoryName = 'appointment-system';
+
+export default defineConfig(({ command }) => ({
+  // Project sites are served from https://<user>.github.io/<repo>/
+  base: command === 'build' ? `/${repositoryName}/` : '/',
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: {
@@ -16,4 +20,4 @@ export default defineConfig({
     setupFiles: ['./src/test/setup.ts'],
     css: false,
   },
-});
+}));
