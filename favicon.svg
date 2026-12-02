@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="نوبت">
+  <rect width="64" height="64" rx="16" fill="#0F5C55"/>
+  <path d="M32 11l4.4 12.6L49 28l-12.6 4.4L32 45l-4.4-12.6L15 28l12.6-4.4L32 11z" fill="#ffffff"/>
+  <circle cx="46.5" cy="46.5" r="4.5" fill="#7CCBC0"/>
+</svg>
