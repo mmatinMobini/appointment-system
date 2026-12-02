@@ -238,6 +238,14 @@ Pushes to `master` deploy automatically via `.github/workflows/deploy.yml`:
 The build uses `base: /appointment-system/`, and `scripts/spa-fallback.mjs` copies
 `index.html` to `404.html` after each build so client-side routes survive a refresh.
 
+If GitHub Actions is unavailable, deploy manually from your machine:
+
+```bash
+npm run deploy
+```
+
+This builds the app and force-pushes `dist/` to the `gh-pages` branch.
+
 ### Example: Netlify
 ```toml
 # netlify.toml
