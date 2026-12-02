@@ -1,4 +1,4 @@
-import type { Session, User } from '@/types';
+import type { Database, Session, User } from '@/types';
 import { SESSION_DAYS } from '@/constants';
 import {
   clearSession,
@@ -34,12 +34,12 @@ export async function loginAs(userId: string): Promise<Session> {
 export async function loginCustomer(
   mobileInput: string,
   fullNameInput?: string,
-): Promise<{ session: Session; user: User }> {
+): Promise<{ session: Session; user: User; db: Database }> {
   const mobile = normalizeMobile(mobileInput);
   if (!isValidMobile(mobile)) {
     throw new AppError('VALIDATION', 'شماره موبایل معتبر نیست.');
   }
-  const { result } = await mutateDatabase((db) => {
+  const { db, result } = await mutateDatabase((db) => {
     let customer = db.customers.find((item) => item.mobile === mobile);
     if (!customer) {
       const fullName = normalizeName(fullNameInput ?? '');
@@ -76,7 +76,7 @@ export async function loginCustomer(
 
   const session = sessionFor(result.user.id);
   saveSession(session);
-  return { session, user: result.user };
+  return { session, user: result.user, db };
 }
 
 export function logout(): void {

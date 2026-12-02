@@ -207,6 +207,7 @@ export default function BookingPage() {
       if (!currentUser) {
         try {
           const result = await loginCustomer(contact.mobile, contact.fullName);
+          applyDatabase(result.db);
           setSession(result.session);
         } catch {
           // Booking succeeded; the success page still shows the details.

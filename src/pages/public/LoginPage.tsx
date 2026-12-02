@@ -22,6 +22,7 @@ export default function LoginPage() {
   const db = useDb();
   const currentUser = useCurrentUser();
   const setSession = useAppStore((state) => state.setSession);
+  const applyDatabase = useAppStore((state) => state.applyDatabase);
   const toast = useAppStore((state) => state.toast);
   const navigate = useNavigate();
   const [params] = useSearchParams();
@@ -95,6 +96,7 @@ export default function LoginPage() {
     setBusy(true);
     try {
       const result = await loginCustomer(mobile, name);
+      applyDatabase(result.db);
       setSession(result.session);
       toast('success', `خوش آمدید، ${result.user.fullName}`);
       navigate(destinationFor('customer'));
