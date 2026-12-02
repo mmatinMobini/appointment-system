@@ -8,6 +8,7 @@ import { customerCancellationCheck, customerRescheduleCheck } from '@/domain/app
 import { errorMessage } from '@/utils/errors';
 import { formatJalaliInstant } from '@/utils/jalali';
 import { AppointmentDetails, RescheduleModal } from '@/components/appointment';
+import { AddToCalendar } from '@/components/calendar-actions';
 import { Button, Card, ConfirmDialog, EmptyState, PageHeader } from '@/components/ui';
 
 export default function AccountAppointmentDetail() {
@@ -119,6 +120,15 @@ export default function AccountAppointmentDetail() {
         </Card>
 
         <div className="space-y-3">
+          {modifiable ? (
+            <Card className="p-4">
+              <h2 className="text-xs font-bold text-ink">افزودن به تقویم</h2>
+              <p className="mt-1 text-[10px] leading-5 text-muted">
+                نوبت را در برنامه تقویم خود ذخیره کنید تا فراموش نشود.
+              </p>
+              <AddToCalendar appointment={appointment} className="mt-3" compact />
+            </Card>
+          ) : null}
           <Card className="p-4">
             <h2 className="text-xs font-bold text-ink">قوانین این نوبت</h2>
             <ul className="mt-2 space-y-2 text-[10px] leading-5 text-muted">

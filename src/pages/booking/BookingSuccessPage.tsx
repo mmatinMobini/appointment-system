@@ -14,6 +14,7 @@ import { formatToman } from '@/utils/money';
 import { formatDuration, formatTime, timeFromInstant } from '@/utils/time';
 import { formatJalaliInstant } from '@/utils/jalali';
 import { Button, Card, EmptyState, StatusBadge } from '@/components/ui';
+import { AddToCalendar } from '@/components/calendar-actions';
 
 export default function BookingSuccessPage() {
   const { id } = useParams();
@@ -104,6 +105,16 @@ export default function BookingSuccessPage() {
 
           {service ? (
             <p className="mt-3 text-[11px] leading-6 text-muted">{service.description}</p>
+          ) : null}
+
+          {appointment.status === 'pending' || appointment.status === 'confirmed' ? (
+            <div className="mt-4 rounded-2xl border border-line bg-surface p-4">
+              <p className="text-xs font-medium text-ink">این نوبت را در تقویم خود ذخیره کنید</p>
+              <p className="mt-1 text-[10px] leading-5 text-muted">
+                فایل تقویم با Google Calendar، Outlook و Apple Calendar سازگار است.
+              </p>
+              <AddToCalendar appointment={appointment} className="mt-3" compact />
+            </div>
           ) : null}
 
           <div className="mt-5 flex flex-col gap-2 sm:flex-row">

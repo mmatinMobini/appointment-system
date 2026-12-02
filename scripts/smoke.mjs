@@ -216,6 +216,31 @@ try {
   });
   await shot(page, '09-booking-success', true);
 
+  await check('calendar file downloads from the success page', async () => {
+    const [download] = await Promise.all([
+      page.waitForEvent('download', { timeout: 15_000 }),
+      page.getByRole('button', { name: /افزودن به تقویم/ }).click(),
+    ]);
+    const calendarFile = path.join(os.tmpdir(), `nobat-calendar-${Date.now()}.ics`);
+    await download.saveAs(calendarFile);
+    const content = fs.readFileSync(calendarFile, 'utf8');
+    if (!content.includes('BEGIN:VEVENT') || !content.includes('DTSTART:')) {
+      throw new Error('Downloaded file is not a valid ICS event.');
+    }
+    return download.suggestedFilename();
+  });
+
+  await check('Google Calendar link is present', async () => {
+    const href = await page
+      .getByRole('link', { name: /Google Calendar/ })
+      .first()
+      .getAttribute('href');
+    if (!href?.startsWith('https://calendar.google.com/calendar/render?')) {
+      throw new Error(`Unexpected Google Calendar URL: ${href}`);
+    }
+    return 'valid template URL';
+  });
+
   await check('guest booking created an appointment and a session', async () => {
     const db = await readDb(page);
     const appointment = db.appointments.find(
@@ -230,8 +255,12 @@ try {
   await check('customer dashboard shows the new booking', async () => {
     await goto(page, '/account');
     await page.getByRole('heading', { name: /^سلام/ }).waitFor();
-    await page.getByText('رزرو آزمایشی از طریق تست خودکار', { exact: false }).first().waitFor();
-    return 'note visible on account overview';
+    const db = await readDb(page);
+    const customer = db.customers.find((item) => item.mobile === '09125551234');
+    const appointment = db.appointments.find((item) => item.customerId === customer?.id);
+    if (!appointment) throw new Error('New appointment not found in LocalStorage.');
+    await page.getByText(appointment.code, { exact: true }).first().waitFor();
+    return `${appointment.code} visible`;
   });
   await shot(page, '10-account-overview');
 
@@ -243,7 +272,7 @@ try {
     await page.locator('#login-name').fill('مشتری آزمایشی');
     await page.getByRole('button', { name: /دریافت کد نمایشی/ }).click();
     await page.locator('#login-code').fill('12345');
-    await page.getByRole('button', { name: 'ورود', exact: true }).click();
+    await page.getByRole('button', { name: 'ورود', exact: true }).last().click();
     await page.waitForURL(/\/account/, { timeout: 15_000 });
     await page.getByRole('heading', { name: /^سلام/ }).waitFor();
     return 'OTP 12345 accepted';
