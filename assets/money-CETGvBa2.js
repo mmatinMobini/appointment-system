@@ -1,0 +1,1 @@
+import{o as n}from"./index-DnMUs0Vb.js";function o(r,t=!0){const e=Math.round(r).toLocaleString("en-US").replace(/,/g,"٬");return t?n(e):e}function f(r,t=!0){return`${o(r,t)} تومان`}function m(r,t=!0){return r>=1e6?`${o(r/1e6,t)} م`:r>=1e3?`${o(r/1e3,t)} هـ`:o(r,t)}export{m as a,f};
